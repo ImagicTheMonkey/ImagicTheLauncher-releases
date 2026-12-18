@@ -1,0 +1,844 @@
+{
+    "version": 1,
+    "updated": "2026-12-18",
+    "ports": [
+        {
+            "id": "vodka",
+            "name": "VODKA",
+            "repo": "skuza-oss/vodka",
+            "variants": {
+                "any": {
+                    "asset": "vodka-win64.zip",
+                    "required": true
+                }
+            },
+            "exe": [
+                "vodka.exe"
+            ],
+            "subdir": "vodka",
+            "launch": {
+                "args": [
+                    "run",
+                    "{gameExe}",
+                    "--execute"
+                ],
+                "envPrefixes": [
+                    "LARP_"
+                ],
+                "env": {
+                    "LARP_DLSS_PATH": "{portDir}\\dlss",
+                    "LARP_STREAMLINE_DIR": "{portDir}\\streamline",
+                    "LARP_FSR_PATH": "{portDir}\\fsr"
+                }
+            },
+            "runtimes": [
+                "agility",
+                "dlss",
+                "streamline",
+                "fsr",
+                "sdl3"
+            ],
+            "note": "O D3D12 Agility SDK ao lado do vodka.exe é obrigatório. Use Instalar runtimes: ele baixa cada arquivo do fabricante e confere o SHA-256.",
+            "runtimeDir": "",
+            "modsDir": "mods"
+        },
+        {
+            "id": "vodka-rdna",
+            "name": "VODKA RDNA",
+            "repo": "VGLALALA/vodka-rdna",
+            "variants": {
+                "any": {
+                    "asset": "vodka-rdna-win64.zip",
+                    "required": true
+                }
+            },
+            "exe": [
+                "vodka.exe"
+            ],
+            "subdir": "vodka-rdna",
+            "launch": {
+                "args": [
+                    "run",
+                    "{gameExe}",
+                    "--execute"
+                ],
+                "envPrefixes": [
+                    "LARP_"
+                ],
+                "env": {
+                    "LARP_DLSS_PATH": "{portDir}\\dlss",
+                    "LARP_STREAMLINE_DIR": "{portDir}\\streamline",
+                    "LARP_FSR_PATH": "{portDir}\\fsr"
+                }
+            },
+            "runtimes": [
+                "agility",
+                "fsr"
+            ],
+            "note": "Feito para placas AMD. Use Instalar runtimes para o D3D12 Agility SDK e o FSR.",
+            "runtimeDir": ""
+        },
+        {
+            "id": "yotikz",
+            "name": "Yotikz",
+            "repo": "Kosko4578/yotikz",
+            "variants": {
+                "any": {
+                    "asset": "yotikz-v{version}-windows-x64.zip",
+                    "required": true
+                }
+            },
+            "exe": [
+                "Yotikz.exe"
+            ],
+            "subdir": "yotikz",
+            "launch": {
+                "envPrefixes": [
+                    "YOTIKZ_"
+                ]
+            },
+            "note": "Abre o launcher do próprio Yotikz, que acha o jogo sozinho.",
+            "runtimes": [
+                "agility",
+                "sdl3",
+                "dlss",
+                "streamline",
+                "fsr"
+            ],
+            "runtimeDir": "bin"
+        },
+        {
+            "id": "palmline",
+            "name": "Palmline",
+            "repo": "DismalWraps/Palmline",
+            "variants": {
+                "any": {
+                    "asset": "Palmline-{version}.zip",
+                    "required": true
+                }
+            },
+            "exe": [
+                "palmline.exe"
+            ],
+            "subdir": "palmline",
+            "launch": {
+                "args": [
+                    "run",
+                    "{gameExe}",
+                    "--execute"
+                ],
+                "envPrefixes": [
+                    "PALMLINE_"
+                ]
+            },
+            "runtimes": [
+                "agility",
+                "sdl3"
+            ],
+            "runtimeDir": ""
+        },
+        {
+            "id": "larp-more-better",
+            "name": "Larp More Better",
+            "repo": "larp-more-better/larp-more-better",
+            "variants": {
+                "any": {
+                    "asset": "larp-more-better-v{version}-universal.zip",
+                    "required": true
+                }
+            },
+            "exe": [
+                "bin/larp.exe"
+            ],
+            "subdir": "larp-more-better",
+            "launch": {
+                "args": [
+                    "run",
+                    "{gameExe}",
+                    "--execute"
+                ],
+                "envPrefixes": [
+                    "LARP_"
+                ]
+            },
+            "runtimes": [
+                "agility",
+                "sdl3",
+                "dlss",
+                "streamline"
+            ],
+            "runtimeDir": "bin"
+        },
+        {
+            "id": "kelvaroq",
+            "name": "Kelvaroq",
+            "repo": "fablinoo/kelvaroq",
+            "variants": {
+                "any": {
+                    "asset": "windows-x64.zip",
+                    "required": true
+                }
+            },
+            "exe": [
+                "bin/Kelvaroq.exe"
+            ],
+            "subdir": "kelvaroq",
+            "launch": {
+                "envPrefixes": [
+                    "KELVAROQ_"
+                ]
+            },
+            "note": "Só publica versões de teste. Abre o launcher do próprio Kelvaroq.",
+            "winget": [
+                {
+                    "id": "Microsoft.VCRedist.2015+.x64",
+                    "label": "Visual C++ 2015-2022 (x64)",
+                    "check": "{windows}\\System32\\vcruntime140_1.dll"
+                }
+            ]
+        },
+        {
+            "id": "radeoncity",
+            "name": "RadeonCity",
+            "repo": "Motatech2009/RadeonCity",
+            "variants": {
+                "any": {
+                    "asset": "_RX7600.zip",
+                    "required": true
+                }
+            },
+            "exe": [
+                "RadeonCity.exe"
+            ],
+            "subdir": "radeoncity",
+            "note": "Pede uma instalação do VODKA ou do Sherex AMD, além da pasta do jogo."
+        },
+        {
+            "id": "clancy-larp",
+            "name": "Clancy",
+            "repo": "ka1qux/clancy-larp",
+            "variants": {
+                "any": {
+                    "asset": "Clancy-{version}.zip",
+                    "required": true
+                }
+            },
+            "exe": [
+                "bin/clancy.exe"
+            ],
+            "subdir": "clancy",
+            "launch": {
+                "args": [
+                    "run",
+                    "{gameExe}",
+                    "--execute"
+                ],
+                "envPrefixes": [
+                    "CLANCY_"
+                ]
+            },
+            "runtimes": [
+                "agility",
+                "dlss",
+                "fsr"
+            ],
+            "runtimeDir": "bin"
+        },
+        {
+            "id": "port-gellhorn",
+            "name": "Port Gellhorn",
+            "repo": "luannzin/port-gellhorn",
+            "tagPrefix": "engine-",
+            "variants": {
+                "any": {
+                    "asset": "win64.zip",
+                    "required": true
+                }
+            },
+            "exe": [
+                "larp.exe"
+            ],
+            "subdir": "port-gellhorn",
+            "launch": {
+                "args": [
+                    "run",
+                    "{gameExe}",
+                    "--execute"
+                ],
+                "envPrefixes": [
+                    "LARP_"
+                ]
+            },
+            "runtimes": [
+                "agility@1.621.0",
+                "fsr"
+            ],
+            "note": "O motor só sai como versão de teste.",
+            "runtimeDir": ""
+        },
+        {
+            "id": "victory-sandbar",
+            "name": "VIctory SandBar",
+            "repo": "SandBar-developer/VIctory-SandBar",
+            "variants": {
+                "any": {
+                    "asset": "VIctory-SandBar-",
+                    "required": true
+                }
+            },
+            "exe": [
+                "victory.exe"
+            ],
+            "subdir": "victory-sandbar",
+            "launch": {
+                "args": [
+                    "play",
+                    "{gameExe}"
+                ],
+                "envPrefixes": [
+                    "VICTORY_"
+                ],
+                "env": {
+                    "VICTORY_STREAMLINE_DIR": "{portDir}\\streamline",
+                    "VICTORY_FIDELITYFX_DIR": "{portDir}\\fsr"
+                }
+            },
+            "runtimes": [
+                "agility@1.614.1",
+                "streamline@sandbar",
+                "fsr"
+            ],
+            "runtimeDir": ""
+        },
+        {
+            "id": "victoryx",
+            "name": "ReVIve",
+            "repo": "VictoryX-dev/Revive",
+            "variants": {
+                "any": {
+                    "asset": "ReVIve-AMD-{version}.zip",
+                    "required": true
+                }
+            },
+            "exe": [
+                "revive.exe"
+            ],
+            "subdir": "revive",
+            "launch": {
+                "envPrefixes": [
+                    "VICTORYX_"
+                ]
+            },
+            "runtimes": [
+                "agility",
+                "fsr",
+                "sdl3"
+            ],
+            "note": "Feito para placas AMD. Só publica versões de teste.",
+            "winget": [
+                {
+                    "id": "Microsoft.EdgeWebView2Runtime",
+                    "label": "Microsoft Edge WebView2",
+                    "check": "{programFilesX86}\\Microsoft\\EdgeWebView\\Application"
+                }
+            ]
+        },
+        {
+            "id": "victory-rx580",
+            "name": "Old Wolf",
+            "repo": "bymsec/victory-rx580",
+            "variants": {
+                "any": {
+                    "asset": "OldWolf-rx580-simo.zip",
+                    "required": true
+                }
+            },
+            "exe": [
+                "victory.exe"
+            ],
+            "subdir": "old-wolf",
+            "launch": {
+                "args": [
+                    "run",
+                    "--execute",
+                    "--console",
+                    "series-s",
+                    "{gameExe}"
+                ],
+                "envPrefixes": [
+                    "VICTORY_"
+                ]
+            },
+            "runtimes": [
+                "agility",
+                "fsr"
+            ],
+            "note": "Feito para a RX 580. Só publica versões de teste."
+        },
+        {
+            "id": "leila",
+            "name": "Leila",
+            "repo": "tshadofr/Leila",
+            "variants": {
+                "any": {
+                    "asset": "leila.exe",
+                    "required": true
+                }
+            },
+            "exe": [
+                "leila.exe"
+            ],
+            "subdir": "leila",
+            "launch": {
+                "envPrefixes": [
+                    "LEILA_"
+                ]
+            },
+            "note": "Abre o launcher do próprio Leila.",
+            "winget": [
+                {
+                    "id": "Microsoft.VCRedist.2015+.x64",
+                    "label": "Visual C++ 2015-2022 (x64)",
+                    "check": "{windows}\\System32\\vcruntime140_1.dll"
+                }
+            ]
+        },
+        {
+            "id": "sixmoon",
+            "name": "sixmoon",
+            "repo": "srmooon/sixmoon",
+            "variants": {
+                "any": {
+                    "asset": "sixmoon-{version}-windows.zip",
+                    "required": true
+                }
+            },
+            "exe": [
+                "sixmoon.exe"
+            ],
+            "subdir": "sixmoon",
+            "launch": {
+                "args": [
+                    "play",
+                    "{gameExe}"
+                ],
+                "envPrefixes": [
+                    "SIXMOON_"
+                ]
+            },
+            "runtimes": [
+                "agility@1.614.1",
+                "streamline@sixmoon"
+            ],
+            "note": "Só para placas NVIDIA RTX. O Agility SDK só é exigido no Windows 10.",
+            "runtimeDir": ""
+        },
+        {
+            "id": "cnf",
+            "name": "LarpCity",
+            "repo": "larpcity/larp",
+            "variants": {
+                "nvidia": {
+                    "asset": "windows-nvidia-FULL.zip",
+                    "required": true
+                },
+                "amd": {
+                    "asset": "windows-amd-FULL.zip",
+                    "required": true
+                }
+            },
+            "exe": [
+                "larp.exe"
+            ],
+            "subdir": "larp",
+            "launch": {
+                "args": [
+                    "run",
+                    "{gameExe}",
+                    "--execute"
+                ],
+                "envPrefixes": [
+                    "LARP_"
+                ]
+            },
+            "modsDir": "mods"
+        },
+        {
+            "id": "larp-amd",
+            "name": "LARP AMD",
+            "repo": "iceboerg00/larp-amd",
+            "tagPrefix": "amd-",
+            "variants": {
+                "any": {
+                    "asset": ".zip"
+                }
+            },
+            "exe": [
+                "larp.exe"
+            ],
+            "subdir": "larp-amd",
+            "launch": {
+                "args": [
+                    "run",
+                    "{gameExe}",
+                    "--execute"
+                ],
+                "envPrefixes": [
+                    "LARP_"
+                ]
+            }
+        },
+        {
+            "id": "eikkapine-s-amd-victory-build",
+            "name": "Jaxe",
+            "repo": "eikkapine/jaxe",
+            "variants": {
+                "nvidia": {
+                    "asset": "jaxe-nvidia-v{version}.zip",
+                    "required": true
+                },
+                "amd": {
+                    "asset": "-amd-",
+                    "required": true
+                }
+            },
+            "subdir": "jaxe"
+        },
+        {
+            "id": "victory-bogdy",
+            "name": "VIctory Bogdy",
+            "repo": "ByBogdy/victory-bogdy",
+            "variants": {
+                "any": {
+                    "asset": ".zip"
+                }
+            },
+            "subdir": "victory-bogdy",
+            "launch": {
+                "args": [
+                    "play",
+                    "{gameExe}"
+                ],
+                "envPrefixes": [
+                    "VICTORY_"
+                ]
+            }
+        },
+        {
+            "id": "darner",
+            "name": "Darner",
+            "repo": "tyr0nsur/Darner",
+            "stableOnly": true,
+            "variants": {
+                "any": {
+                    "asset": "darner.exe",
+                    "required": true
+                }
+            },
+            "exe": [
+                "darner.exe"
+            ],
+            "subdir": "darner",
+            "launch": {
+                "args": [
+                    "run",
+                    "{gameExe}",
+                    "--execute"
+                ],
+                "env": {
+                    "DARNER_HOME": "{portDir}\\home"
+                },
+                "envPrefixes": [
+                    "DARNER_"
+                ]
+            }
+        },
+        {
+            "id": "victory-nvidia",
+            "name": "VIctory NVIDIA",
+            "repo": "trustno1-coder/VIctory-NVIDIA",
+            "variants": {
+                "any": {
+                    "asset": "victory.exe",
+                    "required": true
+                }
+            },
+            "exe": [
+                "victory.exe"
+            ],
+            "subdir": "victory-nvidia",
+            "launch": {
+                "args": [
+                    "play",
+                    "{gameExe}"
+                ],
+                "envPrefixes": [
+                    "VICTORY_"
+                ]
+            }
+        },
+        {
+            "id": "razda4a-xen",
+            "name": "RAZDA4A XEN",
+            "repo": "crossducking/RAZDA4A-XEN",
+            "state": "sem-release",
+            "variants": {
+                "any": {
+                    "asset": ".zip"
+                }
+            }
+        }
+    ],
+    "blocked": [],
+    "runtimes": {
+        "agility": {
+            "label": "D3D12 Agility SDK 1.620.2",
+            "folder": "D3D12",
+            "archive": {
+                "url": "https://api.nuget.org/v3-flatcontainer/microsoft.direct3d.d3d12/1.620.2/microsoft.direct3d.d3d12.1.620.2.nupkg",
+                "sha256": "70489669c2bbeaf318b62d72b0ac3e753d521387bfc848c9763791c4e920bfcc"
+            },
+            "files": [
+                {
+                    "name": "D3D12Core.dll",
+                    "from": "build/native/bin/x64/D3D12Core.dll",
+                    "sha256": "70a6d47d335b4a15180544c01a35b84474522a369dc582d85fe057313a3aeaa0"
+                }
+            ]
+        },
+        "dlss": {
+            "label": "NVIDIA DLSS 310.9.16",
+            "nvidiaOnly": true,
+            "folder": "dlss",
+            "files": [
+                {
+                    "name": "nvngx_dlss.dll",
+                    "url": "https://github.com/NVIDIA/DLSS/raw/9981c6350dc58c0ce21f024fd65e31e851c31689/lib/Windows_x86_64/rel/nvngx_dlss.dll",
+                    "sha256": "d00b5b0ab29c3ca101b70c3a5ecb3a01b7ef33766a3383a28a18623083e6123e"
+                },
+                {
+                    "name": "nvngx_dlssd.dll",
+                    "url": "https://github.com/NVIDIA/DLSS/raw/9981c6350dc58c0ce21f024fd65e31e851c31689/lib/Windows_x86_64/rel/nvngx_dlssd.dll",
+                    "sha256": "b49435ae346f227feafe7bbe937d88277ea0ee7323975ec06488f377fdb46cee"
+                }
+            ]
+        },
+        "streamline": {
+            "label": "NVIDIA Streamline 2.14.16",
+            "nvidiaOnly": true,
+            "folder": "streamline",
+            "archive": {
+                "url": "https://github.com/NVIDIA-RTX/Streamline/releases/download/v2.14.16/streamline-sdk-v2.14.16.zip",
+                "sha256": "32041e51db0cab709a271b72a352281b690c2abbd669a827809401a5dd23956b"
+            },
+            "files": [
+                {
+                    "name": "sl.interposer.dll",
+                    "from": "bin/x64/sl.interposer.dll",
+                    "sha256": "b1d7395aebd7b9722841d64dcf7433680020b6a8e421f851c16d5ba0c2182edf"
+                },
+                {
+                    "name": "sl.common.dll",
+                    "from": "bin/x64/sl.common.dll",
+                    "sha256": "38eea3b4209afc455636ea372b5933d65fcc13becec6c84d101dcfc4d8648f75"
+                },
+                {
+                    "name": "sl.dlss_g.dll",
+                    "from": "bin/x64/sl.dlss_g.dll",
+                    "sha256": "3ed9538df724993bea8a050195a6a78b9c8c8a566d5b05ade477aab3c390e90f"
+                },
+                {
+                    "name": "sl.reflex.dll",
+                    "from": "bin/x64/sl.reflex.dll",
+                    "sha256": "443577e869352436ff7ec8f4d9c90418d3e95368436ce219261e0f4f07a38122"
+                },
+                {
+                    "name": "sl.pcl.dll",
+                    "from": "bin/x64/sl.pcl.dll",
+                    "sha256": "5698c38e722318681f215c9fe68e45b9bedd51378acc699d8eee26e961e57770"
+                },
+                {
+                    "name": "nvngx_dlssg.dll",
+                    "from": "bin/x64/nvngx_dlssg.dll",
+                    "sha256": "8d59d49b36410dd6b62fef2503a5871d347415bd85d943fa0848563a95dd50c7"
+                }
+            ]
+        },
+        "fsr": {
+            "label": "AMD FidelityFX SDK 2.4.0",
+            "folder": "fsr",
+            "files": [
+                {
+                    "name": "amd_fidelityfx_loader_dx12.dll",
+                    "url": "https://github.com/GPUOpen-LibrariesAndSDKs/FidelityFX-SDK/raw/7539ae8b6568ad29ed78a753404351daf3b5cca7/Kits/FidelityFX/signedbin/amd_fidelityfx_loader_dx12.dll",
+                    "sha256": "e2191d3c0828be45eb8affd4e3ec0378f2293adc345b772a7170edcf3b021ecb"
+                },
+                {
+                    "name": "amd_fidelityfx_upscaler_dx12.dll",
+                    "url": "https://github.com/GPUOpen-LibrariesAndSDKs/FidelityFX-SDK/raw/7539ae8b6568ad29ed78a753404351daf3b5cca7/Kits/FidelityFX/signedbin/amd_fidelityfx_upscaler_dx12.dll",
+                    "sha256": "aad4fccccb29084a655f9a4f9f613bd22c8c03fb4a0f8840148cc6543b4ccace"
+                },
+                {
+                    "name": "amd_fidelityfx_framegeneration_dx12.dll",
+                    "url": "https://github.com/GPUOpen-LibrariesAndSDKs/FidelityFX-SDK/raw/7539ae8b6568ad29ed78a753404351daf3b5cca7/Kits/FidelityFX/signedbin/amd_fidelityfx_framegeneration_dx12.dll",
+                    "sha256": "e6843252f58b0341a0d80f6a20bc0d840643ee95bc48c22cac08745344577bb6"
+                }
+            ]
+        },
+        "sdl3": {
+            "label": "SDL3 3.4.20",
+            "archive": {
+                "url": "https://github.com/libsdl-org/SDL/releases/download/release-3.4.20/SDL3-3.4.20-win32-x64.zip",
+                "sha256": "368bed8b24e44ad9ea372990814f2343fcfb9e468abb7f8f4a3bc146c7304752"
+            },
+            "files": [
+                {
+                    "name": "SDL3.dll",
+                    "sha256": "66844f10251cc1c10619ed5d8e4e3224f564900ee6d69ba87d63de782addae40"
+                }
+            ]
+        },
+        "agility@1.621.0": {
+            "label": "D3D12 Agility SDK 1.621.0",
+            "folder": "D3D12",
+            "archive": {
+                "url": "https://api.nuget.org/v3-flatcontainer/microsoft.direct3d.d3d12/1.621.0/microsoft.direct3d.d3d12.1.621.0.nupkg"
+            },
+            "files": [
+                {
+                    "name": "D3D12Core.dll",
+                    "from": "build/native/bin/x64/D3D12Core.dll",
+                    "sha256": "156098a8827828f378fc62d1a148b44cd062429e7dec14f109540f7b5b2048df"
+                },
+                {
+                    "name": "d3d12SDKLayers.dll",
+                    "from": "build/native/bin/x64/d3d12SDKLayers.dll",
+                    "sha256": "c88965578df1e99c12beb178c77aee0c0359c85f0f50e506cb08afe12ec10cdd"
+                }
+            ]
+        },
+        "agility@1.614.1": {
+            "label": "D3D12 Agility SDK 1.614.1",
+            "folder": "D3D12",
+            "archive": {
+                "url": "https://api.nuget.org/v3-flatcontainer/microsoft.direct3d.d3d12/1.614.1/microsoft.direct3d.d3d12.1.614.1.nupkg",
+                "sha256": "9880aa91602dd51dd6cf7911a2bca7a2323513b15338573cde014b3356eeaff2"
+            },
+            "files": [
+                {
+                    "name": "D3D12Core.dll",
+                    "from": "build/native/bin/x64/D3D12Core.dll",
+                    "sha256": "8a23d826b25b4329522ff451cb52b7f2b34d7f2913cfeb878371ce8bd765fe2d"
+                }
+            ]
+        },
+        "streamline@sandbar": {
+            "label": "NVIDIA Streamline 2.14.16",
+            "nvidiaOnly": true,
+            "folder": "streamline",
+            "archive": {
+                "url": "https://github.com/NVIDIA-RTX/Streamline/releases/download/v2.14.16/streamline-sdk-v2.14.16.zip",
+                "sha256": "32041e51db0cab709a271b72a352281b690c2abbd669a827809401a5dd23956b"
+            },
+            "files": [
+                {
+                    "name": "sl.interposer.dll",
+                    "from": "bin/x64/sl.interposer.dll"
+                },
+                {
+                    "name": "sl.common.dll",
+                    "from": "bin/x64/sl.common.dll"
+                },
+                {
+                    "name": "sl.dlss.dll",
+                    "from": "bin/x64/sl.dlss.dll"
+                },
+                {
+                    "name": "sl.dlss_g.dll",
+                    "from": "bin/x64/sl.dlss_g.dll"
+                },
+                {
+                    "name": "sl.reflex.dll",
+                    "from": "bin/x64/sl.reflex.dll"
+                },
+                {
+                    "name": "sl.pcl.dll",
+                    "from": "bin/x64/sl.pcl.dll"
+                },
+                {
+                    "name": "nvngx_dlss.dll",
+                    "from": "bin/x64/nvngx_dlss.dll"
+                },
+                {
+                    "name": "nvngx_dlssg.dll",
+                    "from": "bin/x64/nvngx_dlssg.dll"
+                }
+            ]
+        },
+        "streamline@sixmoon": {
+            "label": "NVIDIA Streamline 2.14.16",
+            "nvidiaOnly": true,
+            "folder": "nvidia-sdk/Streamline/bin/x64",
+            "archive": {
+                "url": "https://github.com/NVIDIA-RTX/Streamline/releases/download/v2.14.16/streamline-sdk-v2.14.16.zip",
+                "sha256": "32041e51db0cab709a271b72a352281b690c2abbd669a827809401a5dd23956b"
+            },
+            "files": [
+                {
+                    "name": "sl.interposer.dll",
+                    "from": "bin/x64/sl.interposer.dll"
+                },
+                {
+                    "name": "sl.common.dll",
+                    "from": "bin/x64/sl.common.dll"
+                },
+                {
+                    "name": "sl.dlss.dll",
+                    "from": "bin/x64/sl.dlss.dll"
+                },
+                {
+                    "name": "sl.dlss_g.dll",
+                    "from": "bin/x64/sl.dlss_g.dll"
+                },
+                {
+                    "name": "sl.reflex.dll",
+                    "from": "bin/x64/sl.reflex.dll"
+                },
+                {
+                    "name": "sl.pcl.dll",
+                    "from": "bin/x64/sl.pcl.dll"
+                },
+                {
+                    "name": "nvngx_dlss.dll",
+                    "from": "bin/x64/nvngx_dlss.dll"
+                },
+                {
+                    "name": "nvngx_dlssg.dll",
+                    "from": "bin/x64/nvngx_dlssg.dll"
+                },
+                {
+                    "name": "sl.dlss_d.dll",
+                    "from": "bin/x64/sl.dlss_d.dll"
+                },
+                {
+                    "name": "nvngx_dlssd.dll",
+                    "from": "bin/x64/nvngx_dlssd.dll"
+                }
+            ]
+        }
+    },
+    "mods": [
+        {
+            "id": "gta-vi-achievements",
+            "repo": "Sumo1433/SumoNoir-Achievements",
+            "asset": "Achievements.dll",
+            "note": "Conquistas com aviso na tela; F11 mostra a lista."
+        },
+        {
+            "id": "vicenativeels",
+            "repo": "paulohenriquekavasouza/vicenativeels",
+            "asset": "ViceNativeELS.asi",
+            "note": "Precisa do ViceHook na pasta mods do port."
+        }
+    ]
+}
