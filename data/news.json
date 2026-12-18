@@ -1,0 +1,13 @@
+{
+    "version": 1,
+    "next": [],
+    "items": [
+        {
+            "id": "2026-12-18-boas-vindas",
+            "date": "2026-12-18",
+            "title": "ImagicTheLauncher no ar",
+            "text": "O ranking vem do PortWatch e cada port é baixado direto da release oficial do autor no GitHub. Nada fica hospedado aqui.",
+            "link": "https://portwatch-vi.xyz/"
+        }
+    ]
+}
