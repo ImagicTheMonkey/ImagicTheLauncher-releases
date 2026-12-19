@@ -180,7 +180,7 @@
                 }
             },
             "exe": [
-                "bin/Kelvaroq.exe"
+                "Kelvaroq.exe"
             ],
             "subdir": "kelvaroq",
             "launch": {
