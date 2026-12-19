@@ -1,11 +1,13 @@
 {
     "version": 1,
-    "updated": "2026-12-18",
+    "updated": "2026-12-19",
+    "revision": 2026121902,
     "ports": [
         {
             "id": "vodka",
             "name": "VODKA",
             "repo": "skuza-oss/vodka",
+            "repoId": 1486230957,
             "variants": {
                 "any": {
                     "asset": "vodka-win64.zip",
@@ -40,12 +42,47 @@
             ],
             "note": "O D3D12 Agility SDK ao lado do vodka.exe é obrigatório. Use Instalar runtimes: ele baixa cada arquivo do fabricante e confere o SHA-256.",
             "runtimeDir": "",
-            "modsDir": "mods"
+            "modsDir": "mods",
+            "saves": [
+                "%LARP_DATA_DIR%\\7952987A",
+                "{portDir}\\data\\7952987A",
+                "%LOCALAPPDATA%\\larp\\data\\7952987A"
+            ],
+            "options": [
+                {
+                    "key": "console",
+                    "label": "Perfil do console",
+                    "kind": "arg",
+                    "name": "--console",
+                    "values": [
+                        {
+                            "value": "series-s",
+                            "label": "Series S"
+                        }
+                    ],
+                    "help": "O README documenta o perfil Series S. Sem escolha, o port usa o padrão dele.",
+                    "source": "README.md L100"
+                },
+                {
+                    "key": "ultrawide",
+                    "label": "Ultrawide",
+                    "kind": "env",
+                    "name": "LARP_ULTRAWIDE",
+                    "values": [
+                        {
+                            "value": "1",
+                            "label": "Ligado"
+                        }
+                    ],
+                    "source": "README.md L151"
+                }
+            ]
         },
         {
             "id": "vodka-rdna",
             "name": "VODKA RDNA",
             "repo": "VGLALALA/vodka-rdna",
+            "repoId": 1493041586,
             "variants": {
                 "any": {
                     "asset": "vodka-rdna-win64.zip",
@@ -76,12 +113,37 @@
                 "fsr"
             ],
             "note": "Feito para placas AMD. Use Instalar runtimes para o D3D12 Agility SDK e o FSR.",
-            "runtimeDir": ""
+            "runtimeDir": "",
+            "saves": [
+                "%LARP_DATA_DIR%\\7952987A",
+                "%LOCALAPPDATA%\\larp\\data\\7952987A"
+            ],
+            "options": [
+                {
+                    "key": "console",
+                    "label": "Perfil do console",
+                    "kind": "arg",
+                    "name": "--console",
+                    "values": [
+                        {
+                            "value": "series-x",
+                            "label": "Series X"
+                        },
+                        {
+                            "value": "series-s",
+                            "label": "Series S"
+                        }
+                    ],
+                    "help": "Perfil de console que o port imita. Series S pede menos da placa.",
+                    "source": "README.md L135"
+                }
+            ]
         },
         {
             "id": "yotikz",
             "name": "Yotikz",
             "repo": "Kosko4578/yotikz",
+            "repoId": 1483534099,
             "variants": {
                 "any": {
                     "asset": "yotikz-v{version}-windows-x64.zip",
@@ -92,6 +154,10 @@
                 "Yotikz.exe"
             ],
             "subdir": "yotikz",
+            "modsDir": "mods",
+            "modsAccept": [
+                ".dll"
+            ],
             "launch": {
                 "envPrefixes": [
                     "YOTIKZ_"
@@ -105,12 +171,17 @@
                 "streamline",
                 "fsr"
             ],
-            "runtimeDir": "bin"
+            "runtimeDir": "bin",
+            "saves": [
+                "%YOTIKZ_DATA_DIR%\\7952987A",
+                "{portDir}\\data\\7952987A"
+            ]
         },
         {
             "id": "palmline",
             "name": "Palmline",
             "repo": "DismalWraps/Palmline",
+            "repoId": 1493240802,
             "variants": {
                 "any": {
                     "asset": "Palmline-{version}.zip",
@@ -135,12 +206,211 @@
                 "agility",
                 "sdl3"
             ],
-            "runtimeDir": ""
+            "runtimeDir": "",
+            "saves": [
+                "%PALMLINE_DATA_DIR%\\7952987A",
+                "%LOCALAPPDATA%\\palmline\\data\\7952987A",
+                "{portDir}\\data\\7952987A"
+            ],
+            "options": [
+                {
+                    "key": "console",
+                    "label": "Perfil do console",
+                    "kind": "arg",
+                    "name": "--console",
+                    "values": [
+                        {
+                            "value": "series-x",
+                            "label": "Series X"
+                        },
+                        {
+                            "value": "series-s",
+                            "label": "Series S"
+                        }
+                    ],
+                    "help": "Perfil de console que o port imita. Series S pede menos da placa.",
+                    "source": "docs/environment-variables.md L16"
+                },
+                {
+                    "key": "fps",
+                    "label": "Limite de FPS",
+                    "kind": "env",
+                    "name": "PALMLINE_FRAME_RATE",
+                    "values": [
+                        {
+                            "value": "30",
+                            "label": "30"
+                        },
+                        {
+                            "value": "40",
+                            "label": "40"
+                        },
+                        {
+                            "value": "60",
+                            "label": "60"
+                        },
+                        {
+                            "value": "120",
+                            "label": "120"
+                        },
+                        {
+                            "value": "0",
+                            "label": "Sem limite"
+                        }
+                    ],
+                    "source": "docs/environment-variables.md L89"
+                },
+                {
+                    "key": "resolution",
+                    "label": "Resolução",
+                    "kind": "env",
+                    "name": "PALMLINE_RESOLUTION",
+                    "values": [
+                        {
+                            "value": "2160p",
+                            "label": "4K"
+                        },
+                        {
+                            "value": "1440p",
+                            "label": "1440p"
+                        },
+                        {
+                            "value": "1080p",
+                            "label": "1080p"
+                        },
+                        {
+                            "value": "720p",
+                            "label": "720p"
+                        },
+                        {
+                            "value": "3440x1440",
+                            "label": "3440x1440 (ultrawide)"
+                        }
+                    ],
+                    "source": "docs/environment-variables.md L84"
+                },
+                {
+                    "key": "display",
+                    "label": "Janela",
+                    "kind": "env",
+                    "name": "PALMLINE_DISPLAY_MODE",
+                    "values": [
+                        {
+                            "value": "windowed",
+                            "label": "Em janela"
+                        },
+                        {
+                            "value": "borderless",
+                            "label": "Tela cheia sem borda"
+                        }
+                    ],
+                    "source": "docs/environment-variables.md L85"
+                },
+                {
+                    "key": "upscaler",
+                    "label": "Upscaler",
+                    "kind": "env",
+                    "name": "PALMLINE_UPSCALER",
+                    "values": [
+                        {
+                            "value": "off",
+                            "label": "Desligado"
+                        },
+                        {
+                            "value": "dlss",
+                            "label": "DLSS"
+                        },
+                        {
+                            "value": "fsr",
+                            "label": "FSR"
+                        },
+                        {
+                            "value": "xess",
+                            "label": "XeSS"
+                        },
+                        {
+                            "value": "dittosr",
+                            "label": "DittoSR"
+                        }
+                    ],
+                    "source": "docs/environment-variables.md L106"
+                },
+                {
+                    "key": "upscalerScale",
+                    "label": "Qualidade do upscaler",
+                    "kind": "env",
+                    "name": "PALMLINE_UPSCALER_SCALE",
+                    "values": [
+                        {
+                            "value": "native",
+                            "label": "Nativa"
+                        },
+                        {
+                            "value": "quality",
+                            "label": "Qualidade"
+                        },
+                        {
+                            "value": "balanced",
+                            "label": "Equilibrada"
+                        },
+                        {
+                            "value": "performance",
+                            "label": "Desempenho"
+                        }
+                    ],
+                    "source": "docs/environment-variables.md L107"
+                },
+                {
+                    "key": "frameGeneration",
+                    "label": "Geração de quadros",
+                    "kind": "env",
+                    "name": "PALMLINE_FRAME_GENERATION",
+                    "values": [
+                        {
+                            "value": "off",
+                            "label": "Desligada"
+                        },
+                        {
+                            "value": "2x",
+                            "label": "2x"
+                        },
+                        {
+                            "value": "3x",
+                            "label": "3x"
+                        },
+                        {
+                            "value": "4x",
+                            "label": "4x"
+                        }
+                    ],
+                    "help": "Precisa do upscaler DLSS, FSR ou DittoSR ligado.",
+                    "source": "docs/environment-variables.md L109"
+                },
+                {
+                    "key": "hdr",
+                    "label": "HDR",
+                    "kind": "env",
+                    "name": "PALMLINE_HDR",
+                    "values": [
+                        {
+                            "value": "0",
+                            "label": "Desligado"
+                        },
+                        {
+                            "value": "1",
+                            "label": "Ligado"
+                        }
+                    ],
+                    "help": "Só funciona com o HDR do Windows ligado.",
+                    "source": "docs/environment-variables.md L99"
+                }
+            ]
         },
         {
             "id": "larp-more-better",
             "name": "Larp More Better",
             "repo": "larp-more-better/larp-more-better",
+            "repoId": 1491927313,
             "variants": {
                 "any": {
                     "asset": "larp-more-better-v{version}-universal.zip",
@@ -167,12 +437,203 @@
                 "dlss",
                 "streamline"
             ],
-            "runtimeDir": "bin"
+            "runtimeDir": "bin",
+            "saves": [
+                "%LARP_DATA_DIR%\\7952987A",
+                "{portDir}\\data\\7952987A",
+                "%LOCALAPPDATA%\\larp\\data\\7952987A"
+            ],
+            "options": [
+                {
+                    "key": "console",
+                    "label": "Perfil do console",
+                    "kind": "arg",
+                    "name": "--console",
+                    "values": [
+                        {
+                            "value": "series-x",
+                            "label": "Series X"
+                        },
+                        {
+                            "value": "series-s",
+                            "label": "Series S"
+                        }
+                    ],
+                    "help": "Perfil de console que o port imita. Series S pede menos da placa.",
+                    "source": "docs/environment-variables.md L9"
+                },
+                {
+                    "key": "fps",
+                    "label": "Limite de FPS",
+                    "kind": "env",
+                    "name": "LARP_FRAME_RATE",
+                    "values": [
+                        {
+                            "value": "30",
+                            "label": "30"
+                        },
+                        {
+                            "value": "40",
+                            "label": "40"
+                        },
+                        {
+                            "value": "60",
+                            "label": "60"
+                        },
+                        {
+                            "value": "120",
+                            "label": "120"
+                        }
+                    ],
+                    "source": "docs/environment-variables.md L46"
+                },
+                {
+                    "key": "resolution",
+                    "label": "Resolução",
+                    "kind": "env",
+                    "name": "LARP_RESOLUTION",
+                    "values": [
+                        {
+                            "value": "2160p",
+                            "label": "4K"
+                        },
+                        {
+                            "value": "1440p",
+                            "label": "1440p"
+                        },
+                        {
+                            "value": "1080p",
+                            "label": "1080p"
+                        },
+                        {
+                            "value": "720p",
+                            "label": "720p"
+                        },
+                        {
+                            "value": "3440x1440",
+                            "label": "3440x1440 (ultrawide)"
+                        }
+                    ],
+                    "source": "docs/environment-variables.md L44"
+                },
+                {
+                    "key": "display",
+                    "label": "Janela",
+                    "kind": "env",
+                    "name": "LARP_DISPLAY_MODE",
+                    "values": [
+                        {
+                            "value": "windowed",
+                            "label": "Em janela"
+                        },
+                        {
+                            "value": "borderless",
+                            "label": "Tela cheia sem borda"
+                        }
+                    ],
+                    "source": "docs/environment-variables.md L45"
+                },
+                {
+                    "key": "upscaler",
+                    "label": "Upscaler",
+                    "kind": "env",
+                    "name": "LARP_UPSCALER",
+                    "values": [
+                        {
+                            "value": "off",
+                            "label": "Desligado"
+                        },
+                        {
+                            "value": "dlss",
+                            "label": "DLSS"
+                        },
+                        {
+                            "value": "fsr",
+                            "label": "FSR"
+                        },
+                        {
+                            "value": "dittosr",
+                            "label": "DittoSR"
+                        }
+                    ],
+                    "source": "docs/environment-variables.md L59"
+                },
+                {
+                    "key": "upscalerScale",
+                    "label": "Qualidade do upscaler",
+                    "kind": "env",
+                    "name": "LARP_UPSCALER_SCALE",
+                    "values": [
+                        {
+                            "value": "native",
+                            "label": "Nativa"
+                        },
+                        {
+                            "value": "quality",
+                            "label": "Qualidade"
+                        },
+                        {
+                            "value": "balanced",
+                            "label": "Equilibrada"
+                        },
+                        {
+                            "value": "performance",
+                            "label": "Desempenho"
+                        }
+                    ],
+                    "source": "docs/environment-variables.md L60"
+                },
+                {
+                    "key": "frameGeneration",
+                    "label": "Geração de quadros",
+                    "kind": "env",
+                    "name": "LARP_FRAME_GENERATION",
+                    "values": [
+                        {
+                            "value": "off",
+                            "label": "Desligada"
+                        },
+                        {
+                            "value": "2x",
+                            "label": "2x"
+                        },
+                        {
+                            "value": "3x",
+                            "label": "3x"
+                        },
+                        {
+                            "value": "4x",
+                            "label": "4x"
+                        }
+                    ],
+                    "help": "Precisa do upscaler DLSS, FSR ou DittoSR ligado.",
+                    "source": "docs/environment-variables.md L62"
+                },
+                {
+                    "key": "hdr",
+                    "label": "HDR",
+                    "kind": "env",
+                    "name": "LARP_HDR",
+                    "values": [
+                        {
+                            "value": "0",
+                            "label": "Desligado"
+                        },
+                        {
+                            "value": "1",
+                            "label": "Ligado"
+                        }
+                    ],
+                    "help": "Só funciona com o HDR do Windows ligado.",
+                    "source": "docs/environment-variables.md L52"
+                }
+            ]
         },
         {
             "id": "kelvaroq",
             "name": "Kelvaroq",
             "repo": "fablinoo/kelvaroq",
+            "repoId": 1499439405,
             "variants": {
                 "any": {
                     "asset": "windows-x64.zip",
@@ -195,12 +656,17 @@
                     "label": "Visual C++ 2015-2022 (x64)",
                     "check": "{windows}\\System32\\vcruntime140_1.dll"
                 }
+            ],
+            "saves": [
+                "%KELVAROQ_DATA_DIR%\\7952987A",
+                "%LOCALAPPDATA%\\Kelvaroq\\data\\7952987A"
             ]
         },
         {
             "id": "radeoncity",
             "name": "RadeonCity",
             "repo": "Motatech2009/RadeonCity",
+            "repoId": 1499357439,
             "variants": {
                 "any": {
                     "asset": "_RX7600.zip",
@@ -217,6 +683,7 @@
             "id": "clancy-larp",
             "name": "Clancy",
             "repo": "ka1qux/clancy-larp",
+            "repoId": 1485892190,
             "variants": {
                 "any": {
                     "asset": "Clancy-{version}.zip",
@@ -242,12 +709,203 @@
                 "dlss",
                 "fsr"
             ],
-            "runtimeDir": "bin"
+            "runtimeDir": "bin",
+            "saves": [
+                "%CLANCY_DATA_DIR%\\7952987A",
+                "%LOCALAPPDATA%\\clancy\\data\\7952987A",
+                "{portDir}\\data\\7952987A"
+            ],
+            "options": [
+                {
+                    "key": "console",
+                    "label": "Perfil do console",
+                    "kind": "arg",
+                    "name": "--console",
+                    "values": [
+                        {
+                            "value": "series-x",
+                            "label": "Series X"
+                        },
+                        {
+                            "value": "series-s",
+                            "label": "Series S"
+                        }
+                    ],
+                    "help": "Perfil de console que o port imita. Series S pede menos da placa.",
+                    "source": "docs/environment-variables.md L11"
+                },
+                {
+                    "key": "fps",
+                    "label": "Limite de FPS",
+                    "kind": "env",
+                    "name": "CLANCY_FRAME_RATE",
+                    "values": [
+                        {
+                            "value": "30",
+                            "label": "30"
+                        },
+                        {
+                            "value": "40",
+                            "label": "40"
+                        },
+                        {
+                            "value": "60",
+                            "label": "60"
+                        },
+                        {
+                            "value": "120",
+                            "label": "120"
+                        }
+                    ],
+                    "source": "docs/environment-variables.md L55"
+                },
+                {
+                    "key": "resolution",
+                    "label": "Resolução",
+                    "kind": "env",
+                    "name": "CLANCY_RESOLUTION",
+                    "values": [
+                        {
+                            "value": "2160p",
+                            "label": "4K"
+                        },
+                        {
+                            "value": "1440p",
+                            "label": "1440p"
+                        },
+                        {
+                            "value": "1080p",
+                            "label": "1080p"
+                        },
+                        {
+                            "value": "720p",
+                            "label": "720p"
+                        },
+                        {
+                            "value": "3440x1440",
+                            "label": "3440x1440 (ultrawide)"
+                        }
+                    ],
+                    "source": "docs/environment-variables.md L53"
+                },
+                {
+                    "key": "display",
+                    "label": "Janela",
+                    "kind": "env",
+                    "name": "CLANCY_DISPLAY_MODE",
+                    "values": [
+                        {
+                            "value": "windowed",
+                            "label": "Em janela"
+                        },
+                        {
+                            "value": "borderless",
+                            "label": "Tela cheia sem borda"
+                        }
+                    ],
+                    "source": "docs/environment-variables.md L54"
+                },
+                {
+                    "key": "upscaler",
+                    "label": "Upscaler",
+                    "kind": "env",
+                    "name": "CLANCY_UPSCALER",
+                    "values": [
+                        {
+                            "value": "off",
+                            "label": "Desligado"
+                        },
+                        {
+                            "value": "dlss",
+                            "label": "DLSS"
+                        },
+                        {
+                            "value": "fsr",
+                            "label": "FSR"
+                        },
+                        {
+                            "value": "dittosr",
+                            "label": "DittoSR"
+                        }
+                    ],
+                    "source": "docs/environment-variables.md L106"
+                },
+                {
+                    "key": "upscalerScale",
+                    "label": "Qualidade do upscaler",
+                    "kind": "env",
+                    "name": "CLANCY_UPSCALER_SCALE",
+                    "values": [
+                        {
+                            "value": "native",
+                            "label": "Nativa"
+                        },
+                        {
+                            "value": "quality",
+                            "label": "Qualidade"
+                        },
+                        {
+                            "value": "balanced",
+                            "label": "Equilibrada"
+                        },
+                        {
+                            "value": "performance",
+                            "label": "Desempenho"
+                        }
+                    ],
+                    "source": "docs/environment-variables.md L107"
+                },
+                {
+                    "key": "frameGeneration",
+                    "label": "Geração de quadros",
+                    "kind": "env",
+                    "name": "CLANCY_FRAME_GENERATION",
+                    "values": [
+                        {
+                            "value": "off",
+                            "label": "Desligada"
+                        },
+                        {
+                            "value": "2x",
+                            "label": "2x"
+                        },
+                        {
+                            "value": "3x",
+                            "label": "3x"
+                        },
+                        {
+                            "value": "4x",
+                            "label": "4x"
+                        }
+                    ],
+                    "help": "Precisa do upscaler DLSS, FSR ou DittoSR ligado.",
+                    "source": "docs/environment-variables.md L111"
+                },
+                {
+                    "key": "hdr",
+                    "label": "HDR",
+                    "kind": "env",
+                    "name": "CLANCY_HDR",
+                    "values": [
+                        {
+                            "value": "0",
+                            "label": "Desligado"
+                        },
+                        {
+                            "value": "1",
+                            "label": "Ligado"
+                        }
+                    ],
+                    "help": "Só funciona com o HDR do Windows ligado.",
+                    "source": "docs/environment-variables.md L98"
+                }
+            ]
         },
         {
             "id": "port-gellhorn",
             "name": "Port Gellhorn",
             "repo": "luannzin/port-gellhorn",
+            "repoId": 1479931646,
             "tagPrefix": "engine-",
             "variants": {
                 "any": {
@@ -274,12 +932,50 @@
                 "fsr"
             ],
             "note": "O motor só sai como versão de teste.",
-            "runtimeDir": ""
+            "runtimeDir": "",
+            "saves": [
+                "%LARP_DATA_DIR%\\7952987A",
+                "%LOCALAPPDATA%\\larp\\data\\7952987A"
+            ],
+            "options": [
+                {
+                    "key": "console",
+                    "label": "Perfil do console",
+                    "kind": "arg",
+                    "name": "--console",
+                    "values": [
+                        {
+                            "value": "series-x",
+                            "label": "Series X"
+                        },
+                        {
+                            "value": "series-s",
+                            "label": "Series S"
+                        }
+                    ],
+                    "help": "Perfil de console que o port imita. Series S pede menos da placa.",
+                    "source": "README.md L65, L501"
+                },
+                {
+                    "key": "skipIntro",
+                    "label": "Pular a intro",
+                    "kind": "env",
+                    "name": "LARP_SKIP_INTRO",
+                    "values": [
+                        {
+                            "value": "1",
+                            "label": "Pular"
+                        }
+                    ],
+                    "source": "README.md L500"
+                }
+            ]
         },
         {
             "id": "victory-sandbar",
             "name": "VIctory SandBar",
             "repo": "SandBar-developer/VIctory-SandBar",
+            "repoId": 1479839785,
             "variants": {
                 "any": {
                     "asset": "VIctory-SandBar-",
@@ -308,12 +1004,37 @@
                 "streamline@sandbar",
                 "fsr"
             ],
-            "runtimeDir": ""
+            "runtimeDir": "",
+            "saves": [
+                "%VICTORY_DATA_DIR%\\7952987A",
+                "%VICTORY_HOME%\\data\\7952987A",
+                "%LOCALAPPDATA%\\victory\\data\\7952987A"
+            ],
+            "options": [
+                {
+                    "key": "console",
+                    "label": "Perfil do console",
+                    "kind": "flag",
+                    "values": [
+                        {
+                            "value": "--series-x",
+                            "label": "Series X"
+                        },
+                        {
+                            "value": "--series-s",
+                            "label": "Series S"
+                        }
+                    ],
+                    "help": "O console escolhido no menu F1 do jogo vale mais que este.",
+                    "source": "docs/launcher.md L71"
+                }
+            ]
         },
         {
             "id": "victoryx",
             "name": "ReVIve",
             "repo": "VictoryX-dev/Revive",
+            "repoId": 1481491143,
             "variants": {
                 "any": {
                     "asset": "ReVIve-AMD-{version}.zip",
@@ -341,12 +1062,18 @@
                     "label": "Microsoft Edge WebView2",
                     "check": "{programFilesX86}\\Microsoft\\EdgeWebView\\Application"
                 }
+            ],
+            "saves": [
+                "%VICTORYX_DATA_DIR%\\7952987A",
+                "%LOCALAPPDATA%\\VictoryX\\game\\data\\7952987A",
+                "%LOCALAPPDATA%\\VictoryX\\data\\7952987A"
             ]
         },
         {
             "id": "victory-rx580",
             "name": "Old Wolf",
             "repo": "bymsec/victory-rx580",
+            "repoId": 1474849349,
             "variants": {
                 "any": {
                     "asset": "OldWolf-rx580-simo.zip",
@@ -373,12 +1100,18 @@
                 "agility",
                 "fsr"
             ],
-            "note": "Feito para a RX 580. Só publica versões de teste."
+            "note": "Feito para a RX 580. Só publica versões de teste.",
+            "saves": [
+                "%VICTORY_DATA_DIR%\\7952987A",
+                "%VICTORY_HOME%\\data\\7952987A",
+                "%LOCALAPPDATA%\\victory\\data\\7952987A"
+            ]
         },
         {
             "id": "leila",
             "name": "Leila",
             "repo": "tshadofr/Leila",
+            "repoId": 1475866464,
             "variants": {
                 "any": {
                     "asset": "leila.exe",
@@ -401,12 +1134,17 @@
                     "label": "Visual C++ 2015-2022 (x64)",
                     "check": "{windows}\\System32\\vcruntime140_1.dll"
                 }
+            ],
+            "saves": [
+                "%LEILA_DATA_DIR%\\7952987A",
+                "%LOCALAPPDATA%\\Leila\\data\\7952987A"
             ]
         },
         {
             "id": "sixmoon",
             "name": "sixmoon",
             "repo": "srmooon/sixmoon",
+            "repoId": 1475218969,
             "variants": {
                 "any": {
                     "asset": "sixmoon-{version}-windows.zip",
@@ -431,7 +1169,12 @@
                 "streamline@sixmoon"
             ],
             "note": "Só para placas NVIDIA RTX. O Agility SDK só é exigido no Windows 10.",
-            "runtimeDir": ""
+            "runtimeDir": "",
+            "saves": [
+                "%SIXMOON_DATA_DIR%\\7952987A",
+                "%SIXMOON_HOME%\\data\\7952987A",
+                "%LOCALAPPDATA%\\sixmoon\\data\\7952987A"
+            ]
         },
         {
             "id": "cnf",
@@ -586,12 +1329,19 @@
                 "any": {
                     "asset": ".zip"
                 }
-            }
+            },
+            "subdir": "razda4a-xen"
         }
     ],
     "blocked": [
-        { "id": "cnf", "reason": "A conta do autor no GitHub não existe mais; o nome pode ser registrado por outra pessoa." },
-        { "id": "eikkapine-s-amd-victory-build", "reason": "A conta do autor no GitHub não existe mais; o nome pode ser registrado por outra pessoa." }
+        {
+            "id": "cnf",
+            "reason": "A conta do autor no GitHub não existe mais; o nome pode ser registrado por outra pessoa."
+        },
+        {
+            "id": "eikkapine-s-amd-victory-build",
+            "reason": "A conta do autor no GitHub não existe mais; o nome pode ser registrado por outra pessoa."
+        }
     ],
     "runtimes": {
         "agility": {
@@ -705,7 +1455,8 @@
             "label": "D3D12 Agility SDK 1.621.0",
             "folder": "D3D12",
             "archive": {
-                "url": "https://api.nuget.org/v3-flatcontainer/microsoft.direct3d.d3d12/1.621.0/microsoft.direct3d.d3d12.1.621.0.nupkg"
+                "url": "https://api.nuget.org/v3-flatcontainer/microsoft.direct3d.d3d12/1.621.0/microsoft.direct3d.d3d12.1.621.0.nupkg",
+                "sha256": "560fb6b1904812529fb505a71840674ec1f34bbe48fba47729170370cdaf0141"
             },
             "files": [
                 {
@@ -834,14 +1585,34 @@
         {
             "id": "gta-vi-achievements",
             "repo": "Sumo1433/SumoNoir-Achievements",
+            "repoId": 1487489495,
             "asset": "Achievements.dll",
             "note": "Conquistas com aviso na tela; F11 mostra a lista."
         },
         {
             "id": "vicenativeels",
             "repo": "paulohenriquekavasouza/vicenativeels",
+            "repoId": 1491293029,
             "asset": "ViceNativeELS.asi",
             "note": "Precisa do ViceHook na pasta mods do port."
+        },
+        {
+            "id": "worldsmith-trainer-vi",
+            "host": "gitlab.com",
+            "repo": "WorldSmithVI/WorldSmithTrainerVI",
+            "asset": "worldsmith.asi",
+            "note": "Menu no F8. O autor documenta o .asi na pasta mods do VODKA."
+        }
+    ],
+    "lab": true,
+    "featured": [
+        {
+            "key": "ea06fc99e57622a7d0a863e4fe444107286fd39f3fbb57618289100ec7112574",
+            "fingerprint": "7fc198eb6efdb78232bf8aada1817438d10ee15d5c9262450228de8e06a43df2",
+            "join": "189.11.188.182:30120",
+            "name": "[BR] SIXBR | O PIONEIRO DO FASTERMP NO BRASIL",
+            "discord": "https://discord.gg/wVWdybWn6d",
+            "sponsored": false
         }
     ]
 }
