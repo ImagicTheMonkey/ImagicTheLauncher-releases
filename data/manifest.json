@@ -589,7 +589,10 @@
             }
         }
     ],
-    "blocked": [],
+    "blocked": [
+        { "id": "cnf", "reason": "A conta do autor no GitHub não existe mais; o nome pode ser registrado por outra pessoa." },
+        { "id": "eikkapine-s-amd-victory-build", "reason": "A conta do autor no GitHub não existe mais; o nome pode ser registrado por outra pessoa." }
+    ],
     "runtimes": {
         "agility": {
             "label": "D3D12 Agility SDK 1.620.2",
