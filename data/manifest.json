@@ -1,7 +1,7 @@
 {
     "version": 1,
     "updated": "2026-12-19",
-    "revision": 2026121902,
+    "revision": 2026121903,
     "ports": [
         {
             "id": "vodka",
@@ -1331,6 +1331,544 @@
                 }
             },
             "subdir": "razda4a-xen"
+        },
+        {
+            "id": "kilo-nvidia",
+            "name": "kilo-nvidia",
+            "repo": "Kiloutre/kilo-nvidia",
+            "repoId": 1481766639,
+            "tagPrefix": "landing",
+            "variants": {
+                "any": {
+                    "asset": "-win64.zip",
+                    "required": true
+                }
+            },
+            "exe": [
+                "target/release/victory.exe"
+            ],
+            "subdir": "kilo-nvidia",
+            "launch": {
+                "args": [
+                    "run",
+                    "{gameExe}",
+                    "--console",
+                    "series-s",
+                    "--execute"
+                ],
+                "envPrefixes": [
+                    "VICTORY_"
+                ],
+                "env": {
+                    "VICTORY_AMBIENT_AIR": "1.5",
+                    "VICTORY_TEXTURE_NO_WAIT": "1",
+                    "VICTORY_RELAY": "2",
+                    "VICTORY_WIDE_BACK": "1",
+                    "VICTORY_CARD_REHASH_RUNS": "1",
+                    "VICTORY_JOIN_COPIES": "1",
+                    "VICTORY_INDIRECT_WINDOW": "1",
+                    "VICTORY_RELAY_COPY": "1",
+                    "VICTORY_CARD_STEPS": "2",
+                    "VICTORY_INDIRECT_BATCH": "2",
+                    "VICTORY_MAP_THREADS": "1",
+                    "VICTORY_CARD_AWAKE": "0",
+                    "VICTORY_SHOW_AFTER": "1",
+                    "VICTORY_AMBIENT": "0.8",
+                    "VICTORY_THIN": "1",
+                    "VICTORY_JOIN_PARTS": "16",
+                    "VICTORY_UPLOAD_AHEAD": "1",
+                    "VICTORY_LEVELS_ON_DEMAND": "1",
+                    "VICTORY_CARD_BUFFERS_MIN_KB": "64",
+                    "VICTORY_LOG": "warn"
+                }
+            },
+            "note": "Só para placas NVIDIA RTX. Roda como Series S, igual ao Play-VIctory.cmd do pacote.",
+            "saves": [
+                "%VICTORY_DATA_DIR%\\7952987A",
+                "%VICTORY_HOME%\\data\\7952987A",
+                "%LOCALAPPDATA%\\victory\\data\\7952987A"
+            ]
+        },
+        {
+            "id": "vivid-8gb",
+            "name": "VIvid-8GB",
+            "repo": "Awakelol/VIvid-8GB",
+            "repoId": 1475051376,
+            "variants": {
+                "any": {
+                    "asset": "VIvid.zip",
+                    "required": true
+                }
+            },
+            "exe": [
+                "VIvid-launcher.exe"
+            ],
+            "subdir": "vivid-8gb",
+            "launch": {
+                "envPrefixes": [
+                    "LARP_"
+                ]
+            },
+            "note": "Abre o launcher do próprio VIvid. Na primeira vez, escolha a pasta do jogo em Settings.",
+            "saves": [
+                "{portDir}\\data\\7952987A"
+            ]
+        },
+        {
+            "id": "justcity",
+            "name": "JustCity",
+            "repo": "JustNowaa/JustCity",
+            "repoId": 1483894988,
+            "variants": {
+                "any": {
+                    "asset": "JustCity-v{version}.zip",
+                    "required": true
+                }
+            },
+            "exe": [
+                "JustCity.exe"
+            ],
+            "subdir": "justcity",
+            "launch": {
+                "args": [
+                    "play",
+                    "{gameExe}"
+                ],
+                "envPrefixes": [
+                    "DARNER_",
+                    "JUSTCITY_"
+                ]
+            },
+            "note": "Feito para placas NVIDIA RTX. Configurações e saves ficam em %LOCALAPPDATA%\\JustCity.",
+            "saves": [
+                "%DARNER_HOME%\\data\\7952987A",
+                "%LOCALAPPDATA%\\JustCity\\data\\7952987A"
+            ]
+        },
+        {
+            "id": "flint-vi",
+            "name": "Flint-VI",
+            "repo": "VexFlint/Flint-VI",
+            "repoId": 1485880726,
+            "variants": {
+                "any": {
+                    "asset": "-windows.zip",
+                    "required": true
+                }
+            },
+            "exe": [
+                "bin/flint-vi.exe"
+            ],
+            "subdir": "flint-vi",
+            "launch": {
+                "args": [
+                    "run",
+                    "{gameExe}",
+                    "--execute"
+                ],
+                "envPrefixes": [
+                    "LARP_"
+                ],
+                "env": {
+                    "LARP_CACHE_DIR": "{portDir}\\cache",
+                    "LARP_DATA_DIR": "{portDir}\\data"
+                }
+            },
+            "note": "Feito e testado em AMD (RX 9070 XT). Em NVIDIA, se a placa cair depois do carregamento, rode uma vez como administrador: bin\\flint-vi.exe nv-profile --mb 2048.",
+            "saves": [
+                "%LARP_DATA_DIR%\\7952987A",
+                "{portDir}\\data\\7952987A"
+            ],
+            "options": [
+                {
+                    "key": "console",
+                    "label": "Perfil do console",
+                    "kind": "arg",
+                    "name": "--console",
+                    "values": [
+                        {
+                            "value": "series-x",
+                            "label": "Series X"
+                        },
+                        {
+                            "value": "series-s",
+                            "label": "Series S"
+                        }
+                    ],
+                    "help": "Perfil de console que o port imita. Series S pede menos da placa.",
+                    "source": "README L25-26"
+                }
+            ]
+        },
+        {
+            "id": "gta-vi-port-lator",
+            "name": "Lator",
+            "repo": "liam281648-web/lator",
+            "repoId": 1484734084,
+            "tagPrefix": "Lator-Launcher",
+            "variants": {
+                "any": {
+                    "asset": "Lator.zip",
+                    "required": true
+                }
+            },
+            "exe": [
+                "Lator.exe"
+            ],
+            "subdir": "lator",
+            "launch": {
+                "envPrefixes": [
+                    "VICTORY_"
+                ]
+            },
+            "note": "Abre o launcher do próprio Lator. Escolha a pasta do jogo nele e use PRE-COMPILE antes da primeira vez."
+        },
+        {
+            "id": "kestrel",
+            "name": "Kestrel",
+            "repo": "AGVibecoder/Kestrel",
+            "repoId": 1486398346,
+            "variants": {
+                "any": {
+                    "asset": "-portable.zip",
+                    "required": true
+                }
+            },
+            "exe": [
+                "bin/kestrel.exe"
+            ],
+            "subdir": "kestrel",
+            "launch": {
+                "args": [
+                    "run",
+                    "{gameExe}",
+                    "--execute"
+                ],
+                "envPrefixes": [
+                    "LARP_",
+                    "KESTREL_"
+                ],
+                "env": {
+                    "LARP_CACHE_DIR": "{portDir}\\cache",
+                    "LARP_DATA_DIR": "{portDir}\\data"
+                }
+            },
+            "note": "Roda o motor do Kestrel direto. As opções do Kestrel Launcher (presets, FPS, resolução) não passam por aqui.",
+            "saves": [
+                "{portDir}\\data\\7952987A"
+            ]
+        },
+        {
+            "id": "limberdev-main",
+            "name": "LimberDev",
+            "repo": "rxmanocontact-del/LimberDev-main",
+            "repoId": 1476355088,
+            "variants": {
+                "any": {
+                    "asset": "limber_launcher.zip",
+                    "required": true
+                }
+            },
+            "exe": [
+                "LimberDev.exe"
+            ],
+            "subdir": "limberdev",
+            "launch": {
+                "args": [
+                    "run",
+                    "{gameExe}",
+                    "--execute"
+                ],
+                "envPrefixes": [
+                    "LARP_"
+                ]
+            },
+            "runtimes": [
+                "agility",
+                "dlss",
+                "streamline",
+                "fsr",
+                "sdl3"
+            ],
+            "runtimeDir": "",
+            "note": "O D3D12 Agility SDK é obrigatório. Use Instalar runtimes antes de jogar.",
+            "options": [
+                {
+                    "key": "console",
+                    "label": "Perfil do console",
+                    "kind": "arg",
+                    "name": "--console",
+                    "values": [
+                        {
+                            "value": "series-x",
+                            "label": "Series X"
+                        },
+                        {
+                            "value": "series-s",
+                            "label": "Series S"
+                        }
+                    ],
+                    "help": "Perfil de console que o port imita. Series S pede menos da placa.",
+                    "source": "README L109"
+                }
+            ]
+        },
+        {
+            "id": "bandaid",
+            "name": "Bandaid",
+            "repo": "dasidk/bandaid",
+            "repoId": 1488955191,
+            "variants": {
+                "any": {
+                    "asset": "Bandaid-{version}.zip",
+                    "required": true
+                }
+            },
+            "exe": [
+                "Bandaid.exe"
+            ],
+            "subdir": "bandaid",
+            "launch": {
+                "envPrefixes": [
+                    "LARP_"
+                ]
+            },
+            "note": "Abre o launcher do próprio Bandaid. Escolha a pasta do jogo nele.",
+            "saves": [
+                "%LARP_DATA_DIR%\\7952987A",
+                "%LOCALAPPDATA%\\larp\\data\\7952987A"
+            ]
+        },
+        {
+            "id": "tequila",
+            "name": "TEQUILA",
+            "repo": "neon-agi/tequila",
+            "repoId": 1490825647,
+            "variants": {
+                "any": {
+                    "asset": "-portable-windows-amd.zip",
+                    "required": true
+                }
+            },
+            "exe": [
+                "GameSetup.exe"
+            ],
+            "subdir": "tequila",
+            "launch": {
+                "envPrefixes": [
+                    "TEQUILA_"
+                ]
+            },
+            "note": "Só para placas AMD (RDNA 2 ou mais nova) no Windows 11. Abre o GameSetup do TEQUILA: escolha a pasta do jogo e use Save & Launch."
+        },
+        {
+            "id": "larp-nomesh-patch",
+            "name": "Vodka Legacy (NoMesh)",
+            "repo": "cgz12345/vodka-legacy",
+            "repoId": 1484548713,
+            "variants": {
+                "any": {
+                    "asset": "vodka-nomesh-v{version}-win64.zip",
+                    "required": true
+                }
+            },
+            "exe": [
+                "vodka.exe"
+            ],
+            "subdir": "vodka-legacy",
+            "launch": {
+                "args": [
+                    "run",
+                    "{gameExe}",
+                    "--execute"
+                ],
+                "envPrefixes": [
+                    "LARP_"
+                ],
+                "env": {
+                    "LARP_CACHE_DIR": "{portDir}\\cache",
+                    "LARP_SHADER_REPLACE": "{portDir}\\shader-replace"
+                }
+            },
+            "note": "Feito para placas mais antigas e de 8 GB. Mantenha as opções de compatibilidade padrão."
+        },
+        {
+            "id": "vcrr",
+            "name": "VCRR",
+            "repo": "sh4rron/vcrr",
+            "repoId": 1491572340,
+            "variants": {
+                "any": {
+                    "asset": "-windows-nvidia-FULL.zip",
+                    "required": true
+                }
+            },
+            "exe": [
+                "bin/vcrr.exe"
+            ],
+            "subdir": "vcrr",
+            "launch": {
+                "args": [
+                    "run",
+                    "{gameExe}",
+                    "--execute"
+                ],
+                "envPrefixes": [
+                    "VCRR_"
+                ],
+                "env": {
+                    "VCRR_CACHE_DIR": "{portDir}\\cache",
+                    "VCRR_DATA_DIR": "{portDir}\\data",
+                    "VCRR_DLSS_PATH": "{portDir}\\bin\\dlss",
+                    "VCRR_FSR_PATH": "{portDir}\\bin\\fsr",
+                    "VCRR_DISPLAY_MODE": "borderless"
+                }
+            },
+            "note": "Feito e testado em NVIDIA. Em NVIDIA, rode uma vez como administrador: bin\\vcrr.exe nv-profile --mb 1024 (ou 2048), senão o jogo pode cair com 0x887A0005.",
+            "saves": [
+                "%VCRR_DATA_DIR%\\7952987A",
+                "{portDir}\\data\\7952987A",
+                "%LOCALAPPDATA%\\vcrr\\data\\7952987A"
+            ],
+            "options": [
+                {
+                    "key": "console",
+                    "label": "Perfil do console",
+                    "kind": "arg",
+                    "name": "--console",
+                    "values": [
+                        {
+                            "value": "series-x",
+                            "label": "Series X"
+                        },
+                        {
+                            "value": "series-s",
+                            "label": "Series S"
+                        }
+                    ],
+                    "help": "Perfil de console que o port imita. Series S pede menos da placa.",
+                    "source": "docs/environment-variables.md L16"
+                }
+            ]
+        },
+        {
+            "id": "delphinium",
+            "name": "delphinium",
+            "repo": "ranunculoideae/delphinium",
+            "repoId": 1491956110,
+            "variants": {
+                "any": {
+                    "asset": "delphinium-x64.zip",
+                    "required": true
+                }
+            },
+            "exe": [
+                "delphinium.exe"
+            ],
+            "subdir": "delphinium",
+            "launch": {
+                "args": [
+                    "run",
+                    "--execute",
+                    "{gameExe}"
+                ]
+            },
+            "note": "Testado pelo autor só em AMD."
+        },
+        {
+            "id": "jlvi",
+            "name": "JLVI",
+            "repo": "Alekesiii/JLVI",
+            "repoId": 1494920226,
+            "tagPrefix": "v",
+            "variants": {
+                "any": {
+                    "asset": "JLVI-{version}-windows-x64.zip",
+                    "required": true
+                }
+            },
+            "exe": [
+                "launcher/jlvi-lanceur.exe"
+            ],
+            "subdir": "jlvi",
+            "launch": {
+                "envPrefixes": [
+                    "LARP_",
+                    "JLVI_"
+                ]
+            },
+            "runtimes": [
+                "dlss",
+                "streamline",
+                "fsr",
+                "sdl3"
+            ],
+            "runtimeDir": "",
+            "winget": [
+                {
+                    "id": "Microsoft.VCRedist.2015+.x64",
+                    "label": "Visual C++ 2015-2022 (x64)",
+                    "check": "{windows}\\System32\\vcruntime140_1.dll"
+                }
+            ],
+            "note": "Abre o launcher do próprio JLVI. Instale os runtimes antes de registrar o pacote nele: arquivo novo depois bloqueia o Play até registrar de novo. Não abra como administrador."
+        },
+        {
+            "id": "boxon",
+            "name": "Boxon",
+            "repo": "CaullenOmdahl/Boxon",
+            "repoId": 1476051748,
+            "variants": {
+                "any": {
+                    "asset": "boxon-windows-x86_64.zip",
+                    "required": true
+                }
+            },
+            "exe": [
+                "boxon-gui.exe"
+            ],
+            "subdir": "boxon",
+            "launch": {
+                "envPrefixes": [
+                    "BOXON_"
+                ]
+            },
+            "note": "Só para placas AMD (RDNA 2 ou mais nova) com Vulkan 1.3. Abre o boxon-gui: aponte o executável do jogo nele."
+        },
+        {
+            "id": "vividia",
+            "name": "VIvidia",
+            "repo": "RedLightDOWN/VIvidia",
+            "repoId": 1475495595,
+            "variants": {
+                "any": {
+                    "asset": "VIvidia-Release-",
+                    "required": true
+                }
+            },
+            "exe": [
+                "victory.exe"
+            ],
+            "subdir": "vividia",
+            "launch": {
+                "args": [
+                    "play",
+                    "--exe",
+                    "{gameExe}"
+                ],
+                "envPrefixes": [
+                    "VICTORY_"
+                ]
+            },
+            "runtimes": [
+                "agility@1.614.1"
+            ],
+            "runtimeDir": "",
+            "note": "Feito para placas NVIDIA RTX. No Windows 10 o D3D12 Agility SDK é obrigatório: use Instalar runtimes.",
+            "saves": [
+                "%VICTORY_DATA_DIR%\\7952987A",
+                "%LOCALAPPDATA%\\victory\\data\\7952987A"
+            ]
         }
     ],
     "blocked": [
